@@ -38,7 +38,7 @@ class ChangeUserEmail extends SmoothPhp\CommandBus\BaseCommand
 
 You would then pass the command to the command bus
 ```php
-$command = new ChangeUserEmail(1,'simon@smoothphp.com');
+$command = new ChangeUserEmail('978857ad-5f6f-45a5-b0d6-d3f8d817662b','simon@smoothphp.com');
 $this->commandBus->execute($command);
 ```
 
