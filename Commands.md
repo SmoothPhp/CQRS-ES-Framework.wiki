@@ -94,8 +94,8 @@ You are free to change the translator to build more complex methods of translati
 
 #Handler Resolving
 
-The handler resolver takes the name of the handler from the [command bus translator](/docs/{{package}}/{{version}}/commandbus-translator) and builds an instance of it. 
-```
+The handler resolver takes the name of the handler from the [command bus translator]() and builds an instance of it. 
+```php
 interface CommandHandlerResolver
 {
     /**
@@ -115,7 +115,7 @@ This is a perfect place for a Inversion of control (IoC) container to build an i
 
 We Have provided a very simple handler build but this is mainly for demonstrates as it lakes any ability for dependency injection. ```SmoothPhp\CommandBus\SimpleCommandHandlerResolver```
 
-```       
+```php
 public function make($className){
     return new $className;
 }
