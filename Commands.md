@@ -7,7 +7,6 @@ Lets take the example user changing email address.
 class ChangeUserEmail extends SmoothPhp\CommandBus\BaseCommand
 {
     protected $userId;
-
     protected $email;
 
     public function __construct($userId, $email)
@@ -38,7 +37,7 @@ class ChangeUserEmail extends SmoothPhp\CommandBus\BaseCommand
 ###Next Command Bus Translator
 
 You would then pass the command to the command bus
-```
+```php
 $command = new ChangeUserEmail(1,'simon@smoothphp.com');
 $this->commandBus->execute($command);
 ```
