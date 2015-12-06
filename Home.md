@@ -1,4 +1,4 @@
-# SMOOTH PHP CQRS ES FRAMEWORK DOCUMENTATION
+# SmoothPhp PHP CQRS ES FRAMEWORK Documentation
 
 Smooth Php Framework is a modern CQRS event souring package built to help developers create powerful and complex applications with ease.
 
@@ -8,8 +8,11 @@ Most the sections of this package are interfaced to enable developers to swap ou
 
 We do provide framework support for Laravel and Symfony and may be better starting point for developers who are looking to plug and play this package.
 
-WHAT IS CQRS AND ES
+## What is CQRS and ES
 If you have never heard of CQRS or ES not to worry. We are about to publish a whole set of tutorials of everything you could possible want to know. Here are Smooth Php we feel CQRS and event sourcing are brilliant way to build complex software and want the Php community to embrace it.
 
-QUICK START
+## Quick start
+
+```
 composer require smoothphp/crqs-es-framework
+```
