@@ -6,38 +6,21 @@ Lets take the example user changing email address.
 ```php
 class ChangeUserEmail extends SmoothPhp\CommandBus\BaseCommand
 {
-    /**
-     * @var string
-     */
     protected $userId;
 
-    /**
-     * @var string
-     */
     protected $email;
-    /**
-     * ChangeUserEmail constructor.
-     * @param string $userId
-     * @param string $email
-     */
+
     public function __construct($userId, $email)
     {
         $this->userId = $userId;
         $this->email = $email;
-        parent::__construct();
     }
 
-    /**
-     * @return string
-     */
     public function getUserId()
     {
         return $this->userId;
     }
 
-    /**
-     * @return string
-     */
     public function getEmail()
     {
         return $this->email;
