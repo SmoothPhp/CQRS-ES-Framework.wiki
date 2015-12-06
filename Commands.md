@@ -1,3 +1,23 @@
+#Command Bus Overview
+
+The Command bus is a simple concept for requesting your application to perform an operation. The bus takes your request and make sure that is goes to where it needs to.
+
+Commands go into the command bus. The command bus hands it off to a handler and then handler does the job. The command represents a method/use case your application performs.
+
+The command bus makes up a key part of CQRS acting as the UI interface to the domain. The beauty is commands can be fired from many different transport layers (http/command line/api/event listener).
+
+To Learn more about command bus
+ - [Shawn McCool Command Bus Overview](http://shawnmc.cool/command-bus)
+ - [Matthias Noback Responsibilities of the command bus](http://php-and-symfony.matthiasnoback.nl/2015/01/responsibilities-of-the-command-bus/)
+ - [Laravel Command Bus Docs Intro](http://laravel.com/docs/5.0/bus#introduction)
+
+
+### Stand Alone Install
+
+```
+composer require smoothphp/commandbus
+```
+
 # Command Bus Command
 
 The command should be a immutable DTO data transfer objected used to provide the input required for a operation to function. 
@@ -34,7 +54,6 @@ class ChangeUserEmail extends SmoothPhp\CommandBus\BaseCommand
 - The command extends our BaseCommand this will come in use later for auditing etc. The BaseCommand assigns a command with a UUID
 - Only primitive types are used. int/float/bool/string (PHP7 get in) this means the command has no dependency's on value objects. 
 
-###Next Command Bus Translator
 
 You would then pass the command to the command bus
 ```php
@@ -43,5 +62,7 @@ $this->commandBus->execute($command);
 ```
 
 The command bus then needs to find the handler
+
+###Command Bus Translator
 
 
