@@ -63,6 +63,60 @@ $this->commandBus->execute($command);
 
 The command bus then needs to find the handler
 
-###Command Bus Translator
+#Command Bus Translator
+
+Once the command bus has received the command it needs to word out were to find the handler. 
+
+```php
+interface CommandTranslator
+{
+    /**
+     * @param mixed $command
+     * @return string
+     */
+    public function toCommandHandler($command);
+}
+```
+
+The command bus relies on a implementation of the CommandTranslator interface. Which simple takes the command and works out the name of the handler class.
 
 
+### Simplest Method
+
+We provide the simplest method which suffix the command class name with 'Handler' ```SmoothPhp\CommandBus\SimpleCommandTranslator```
+
+```        $handler = get_class($command) . 'Handler'```
+
+e.g. Amce\Members\ChangeUserEmail -> Amce\Members\ChangeUserEmailHandler 
+
+
+You are free to change the translator to build more complex methods of translation
+
+#Handler Resolving
+
+The handler resolver takes the name of the handler from the [command bus translator](/docs/{{package}}/{{version}}/commandbus-translator) and builds an instance of it. 
+```
+interface CommandHandlerResolver
+{
+    /**
+     * @param string $className     The command handler
+     * @return mixed                The command handler
+     */
+    public function make($className);
+}
+```
+
+The command bus relies on a implementation of the CommandHandlerResolver interface. Which simple takes the handlers name and build an instance of it. 
+
+This is a perfect place for a Inversion of control (IoC) container to build an instance. There are loads of good IoC containers in the PHP world to choose so we have not chosen one.
+
+
+### Simplest Method
+
+We Have provided a very simple handler build but this is mainly for demonstrates as it lakes any ability for dependency injection. ```SmoothPhp\CommandBus\SimpleCommandHandlerResolver```
+
+```       
+public function make($className){
+    return new $className;
+}
+```
