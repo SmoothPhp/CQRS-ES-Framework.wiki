@@ -1,5 +1,8 @@
 
 - [Overview](#overview)
+- [Commands](#commands)
+- [Command Bus Translator](#translator)
+- [Command Bus Resolver](#resolver)
 
 
 <a name="overview"></a>
@@ -23,7 +26,8 @@ To Learn more about command bus
 composer require smoothphp/commandbus
 ```
 
-# Command Bus Command
+<a name="commands"></a>
+# Commands
 
 The command should be a immutable DTO data transfer objected used to provide the input required for a operation to function. 
 Lets take the example user changing email address.
@@ -68,6 +72,7 @@ $this->commandBus->execute($command);
 
 The command bus then needs to find the handler
 
+<a name="translator"></a>
 #Command Bus Translator
 
 Once the command bus has received the command it needs to word out were to find the handler. 
@@ -97,6 +102,8 @@ e.g. Amce\Members\ChangeUserEmail -> Amce\Members\ChangeUserEmailHandler
 
 You are free to change the translator to build more complex methods of translation
 
+
+<a name="resolver"></a>
 #Handler Resolving
 
 The handler resolver takes the name of the handler from the [command bus translator]() and builds an instance of it. 
