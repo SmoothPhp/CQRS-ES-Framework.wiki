@@ -1,1 +1,0 @@
-[SmoothPhp](http://smoothphp.com)
