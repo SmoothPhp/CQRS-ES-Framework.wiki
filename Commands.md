@@ -3,6 +3,7 @@
 - [Commands](#commands)
 - [Command Bus Translator](#translator)
 - [Command Bus Resolver](#resolver)
+- [Command Handlers](#handlers)
 
 
 <a name="overview"></a>
@@ -25,7 +26,45 @@ To Learn more about command bus
 ```
 composer require smoothphp/commandbus
 ```
+#### Simple Example
 
+Command
+```php
+ class ExampleCommand extends SmoothPhp\CommandBus\BaseCommand
+ {
+     public function __construct($exampleField)
+     {
+         $this->exampleField = $exampleField;
+     } 
+  
+     public function getExampleField()
+     {
+         return $this->exampleField;
+     }
+ }
+ ```
+ Command Handler
+ ```php
+ class ExampleCommandHandler
+ {
+     /**
+      * @param ExampleCommand $exampleCommand
+      */
+     public function handle(ExampleCommand $exampleCommand)
+     {
+         var_dump($exampleCommand->getExampleField());
+     }
+ }
+ ```
+ Command Bus (the glue)
+ ```php
+ $commandTranslator = new  SmoothPhp\CommandBus\SimpleCommandTranslator();
+ $handlerResolver = SmoothPhp\CommandBus\SimpleCommandHandlerResolver();
+ 
+ $commandBus = new SmoothPhp\CommandBus\SimpleCommandBus($commandTranslator,$handlerResolver);
+ 
+ $commandBus->execute(new ExampleCommand('Hello World'));
+```
 <a name="commands"></a>
 # Commands
 
@@ -104,7 +143,7 @@ You are free to change the translator to build more complex methods of translati
 
 
 <a name="resolver"></a>
-#Handler Resolving
+# Handler Resolving
 
 The handler resolver takes the name of the handler from the [command bus translator]() and builds an instance of it. 
 ```php
@@ -132,3 +171,6 @@ public function make($className){
     return new $className;
 }
 ```
+
+<a name="resolver"></a>
+# Handler Handler
