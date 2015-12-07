@@ -26,7 +26,7 @@ interface SubscriptionRepository
 Take the opportunity to help yourself and put type hints in the blocks. Load takes a ID Value Object and returns the aggregate. The Save method takes anything that interfaces the AggregateRoot
 
 
-# Concrete
+### Concrete
 
 You also need to build a concrete instance which implements your interface. To make life easier just extend the `SmoothPhp\EventSourcing\EventSourcedRepository` class. There are two abstract getter methods with need to be set correctly
 
