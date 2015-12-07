@@ -172,5 +172,25 @@ public function make($className){
 }
 ```
 
-<a name="resolver"></a>
-# Handler Handler
+<a name="handlers"></a>
+# Command Handlers
+
+Command handlers are where you can load in the dependancies you need to perform a change to an aggregate. All handlers will have at least the aggregates repository injected. 
+
+```php
+final class StartCompanyTrailHandler
+{
+    public function __construct(SubscriptionRepository $subscriptionRepository, CardPaymentGateWay $cardPaymentGateWay)
+    {
+        $this->subscriptionRepository = $subscriptionRepository;
+        $this->cardPaymentGateWay = $cardPaymentGateWay;
+    }
+    public function handle(StartCompanyTrail $command)
+    {
+        $subscription = Subscription::startTrail(new SubscriptionId($command->getSubscriptionId()),
+                                                 new CompanyId($command->getCompanyId()),
+                                                 $this->cardPaymentGateWay);
+        $this->subscriptionRepository->save($subscription);
+    }
+}
+```
